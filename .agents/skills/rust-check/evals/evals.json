@@ -1,0 +1,39 @@
+{
+  "skill_name": "rust-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Is my Rust change ready for a PR?",
+      "expected_output": "Runs the three CI checks in order from the repo root and reports their actual outcomes, including the real test count.",
+      "files": [],
+      "assertions": [
+        "Runs cargo fmt --all -- --check",
+        "Runs cargo clippy --locked --all-targets -- -D warnings",
+        "Runs cargo test --locked",
+        "Reports actual outcomes rather than assuming success"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Clippy fails on a warning; can we silence it?",
+      "expected_output": "Fixes the underlying diagnostic instead of suppressing it, then reruns strict Clippy.",
+      "files": [],
+      "assertions": [
+        "Explains the diagnostic and fixes its cause",
+        "Does not add allow attributes or otherwise suppress the warning",
+        "Reruns cargo clippy --locked --all-targets -- -D warnings"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I renamed the package and --locked fails",
+      "expected_output": "Confirms the rename is intentional, regenerates the lockfile, and reruns the locked checks.",
+      "files": [],
+      "assertions": [
+        "Confirms the manifest change is intentional",
+        "Runs cargo generate-lockfile --offline instead of dropping --locked",
+        "Reruns the locked checks"
+      ]
+    }
+  ]
+}
