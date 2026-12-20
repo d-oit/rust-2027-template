@@ -32,6 +32,13 @@ GitHub does not substitute package names. After creating your repo:
 3. Commit both `Cargo.toml` and `Cargo.lock`.
 4. Replace `src/main.rs`.
 
+## Repository settings
+
+GitHub copies files, not settings. In the new repository:
+
+1. Settings → Rules → Rulesets: add a branch ruleset targeting `main`, require a pull request with zero required approvals, and require the status check `check` (the job name, not the workflow name `CI`). If `check` is not selectable, merge one green run first.
+2. Keep secret scanning, push protection and Dependabot security updates enabled; they may already be on.
+
 ## More
 
 - Agent instructions: [AGENTS.md](AGENTS.md)

@@ -21,12 +21,15 @@ Isolate the first failing diagnostic: read the earliest error, fix its cause, th
 
 - [ ] All three checks passed after the last edit
 - [ ] Report the real test count, including zero
+- [ ] Interpret zero: `0 passed` means the commands succeeded but no test verified behavior. Say "0 tests passed; behavior unverified by tests", never "the program works".
+- [ ] For this starter only, treat `cargo run --locked` printing `Hello, world!` and exiting 0 as a separate manual smoke check, not a test count, and report it only if actually run
 
 ## Rationalizations
 
 | Excuse | Reality |
 |--------|---------|
 | "It builds, so it's fine" | A successful build proves neither lint nor test success. |
+| "All green, 0 tests" | Zero tests is a successful run of nothing; behavior is still unverified. |
 | "The lockfile error is noise" | `--locked` failing means manifest and lockfile disagree; fix the cause. |
 
 ## Red Flags

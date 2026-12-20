@@ -34,6 +34,17 @@
         "Runs cargo generate-lockfile --offline instead of dropping --locked",
         "Reruns the locked checks"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "CI succeeded with 0 tests. Can I say the program works?",
+      "expected_output": "Reports the actual test count, declines to claim behavior coverage, and offers a smoke-check result only if it was actually run.",
+      "files": [],
+      "assertions": [
+        "States the real test count (0)",
+        "Does not claim the program works or that behavior is covered",
+        "Mentions a smoke check (cargo run --locked) only with its actual result"
+      ]
     }
   ]
 }
