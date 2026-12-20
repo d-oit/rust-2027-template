@@ -1,10 +1,10 @@
 ---
 name: rust-check
-description: Use when verifying Rust changes before a PR or diagnosing rustfmt, Clippy, cargo test, or locked build failures.
+description: Runs the Rust pre-PR checks (cargo fmt, strict Clippy, locked tests) and interprets their results. Use when verifying Rust changes before opening or merging a PR, or when diagnosing rustfmt, Clippy, cargo test, or --locked build or lockfile failures, even if the user only says CI is red or asks whether their Rust change is ready.
 license: MIT
 metadata:
   category: rust
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # rust-check
